@@ -1,0 +1,139 @@
+{
+  "identity": {
+    "name": "Jasmeen Kaur",
+    "barTitle": "JASMEEN KAUR",
+    "terminalUser": "Jasmeen",
+    "domain": "jasmeen07.github.io",
+    "tagline": "machine learning, backend, AI.",
+    "github": "Jasmeen07",
+    "storagePrefix": "jasmeen"
+  },
+  "about": {
+    "bio": "Computer Engineering undergraduate at Thapar Institute with hands-on experience in machine learning, backend development and AI-based applications. CGPA 9.6/10.",
+    "extra": "Patiala, India · B.E. 2028"
+  },
+  "links": [
+    {
+      "label": "Email",
+      "url": "mailto:jasmeenbhathal07@gmail.com"
+    },
+    {
+      "label": "College email",
+      "url": "mailto:jkaur11_be24@thapar.edu"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Jasmeen07"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jasmeenkaur07/"
+    }
+  ],
+  "work": [
+    {
+      "when": "2026",
+      "title": "Samsung PRISM Project",
+      "org": "Samsung PRISM",
+      "where": "TIET",
+      "desc": "Worked on Multimodal AI Engine for Synthesizing Expressive Videos."
+    },
+    {
+      "when": "Oct – Nov 2026",
+      "title": "BIOS Hackathon 2026 — Selected by NamoID",
+      "org": "TIET × IEEE",
+      "where": "Patiala",
+      "url": "/assets/certificates/bios-hackathon-2026-namoid.pdf",
+      "desc": "Certificate of Achievement (Forge Track, Team Fourbidden Routes) for earning industry selection by NamoID. ID: BIOS26-FORGE-A-033."
+    },
+    {
+      "when": "Aug 2026",
+      "title": "Adobe University Hackathon",
+      "org": "Adobe · Unstop",
+      "where": "Online",
+      "url": "/assets/certificates/adobe-university-hackathon-2026.pdf",
+      "desc": "Certificate of Participation in the Adobe University Hackathon organised by Adobe."
+    },
+    {
+      "when": "2026",
+      "title": "Tata Imagination Challenge & Innovent",
+      "org": "Tata Group · Unstop",
+      "where": "Online",
+      "url": "/assets/certificates/tata-imagination-challenge-2026.pdf",
+      "desc": "Participated in Tata Imagination Challenge 2026 (Tata Quiz) and Tata Innovent."
+    },
+    {
+      "when": "2025",
+      "title": "Core Team Member, Creativity Team",
+      "org": "Saturnalia",
+      "where": "Thapar Institute",
+      "desc": "Worked in a 100+ member cross-functional team to plan and build creative installations for the annual cultural festival."
+    },
+    {
+      "when": "2024 – 2025",
+      "title": "Merit Scholarship Recipient",
+      "org": "Thapar Institute",
+      "where": "Patiala",
+      "desc": "Awarded for outstanding academic performance."
+    }
+  ],
+  "projects": [
+    {
+      "name": "MedMatch AI",
+      "tag": "Healthcare AI · Python",
+      "desc": "AI-based prescription text recognition using OCR and vision-language models.",
+      "long": "MedMatch AI reads handwritten medical prescriptions and turns them into structured records. I developed and evaluated recognition workflows with OCR and vision-language models, benchmarked TrOCR against multimodal LLMs for accuracy and errors, and explored model adaptation and prescription text matching.",
+      "githubRepo": "",
+      "shots": [],
+      "stack": [
+        "Python",
+        "OCR",
+        "TrOCR",
+        "LLMs"
+      ],
+      "url": "https://github.com/Jasmeen07/UCS503P_202627_MedmatchAI"
+    },
+    {
+      "name": "Job Processor",
+      "tag": "Backend · FastAPI",
+      "desc": "A background job processing system with FastAPI, Redis queues and workers.",
+      "long": "Clients submit slow jobs and get an immediate response while workers process them in the background. FastAPI accepts jobs, Redis queues them, MySQL stores their status and workers retry failures and recover stuck jobs. Includes rate limiting, request validation, status polling and structured error responses.",
+      "githubRepo": "",
+      "shots": [],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Redis",
+        "MySQL"
+      ],
+      "url": "https://github.com/Jasmeen07/background-job-system"
+    },
+    {
+      "name": "Engine RUL",
+      "tag": "Machine Learning · BiLSTM",
+      "desc": "Predicting remaining useful life of aerospace engines.",
+      "long": "Predicts how many cycles an aircraft engine has left before failure. Built a BiLSTM on the NASA CMAPSS turbofan dataset, handled outliers, normalised multivariate sensor data, generated sliding-window sequences and evaluated with RMSE and MAE.",
+      "githubRepo": "",
+      "shots": [],
+      "stack": [
+        "Python",
+        "LSTM",
+        "NumPy",
+        "Pandas"
+      ],
+      "url": "https://github.com/Jasmeen07/Rolls-Royce-Aerospace-RUL"
+    }
+  ],
+  "talks": [],
+  "wallRepos": [],
+  "siteStack": [
+    {
+      "name": "Vanilla JS",
+      "via": "zero-build frontend"
+    },
+    {
+      "name": "Canvas 2D",
+      "via": "intro + contribution ink"
+    }
+  ]
+}

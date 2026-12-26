@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jasmeen Kaur · Sketchbook</title>
+<meta name="description" content="Jasmeen Kaur — hand-drawn sketchbook portfolio. Computer Engineering undergraduate at Thapar Institute building AI/ML, computer vision, and backend systems.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdfbf4;
+    --ink: #1d2a6b;
+    --v: #d6402f;
+    box-sizing: border-box;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 19px/32px 'Patrick Hand', cursive;
+    background: repeating-linear-gradient(transparent 0 31px, #cfdcea 31px 32px), var(--bg);
+  }
+  a { color: var(--ink); text-underline-offset: 4px; }
+  a:hover { color: var(--v); }
+  main {
+    max-width: 1060px;
+    margin: auto;
+    padding: 22px 24px 72px 32px;
+    border-left: 2px solid #e8968c;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    font-weight: 700;
+    padding-bottom: 8px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    border-bottom: 2px dashed rgba(29, 42, 107, 0.35);
+    line-height: 1.2;
+  }
+  .nav-links a:hover { border-bottom-color: var(--v); }
+  .hero, .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    align-items: center;
+  }
+  .grid { align-items: start; }
+  h1, h2, summary b {
+    font-family: 'Gochi Hand', cursive;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  h1 {
+    font-size: clamp(54px, 8vw, 96px);
+    margin: 22px 0 18px;
+  }
+  h1 span {
+    display: block;
+    color: var(--v);
+    text-decoration: underline wavy var(--v) 4px;
+    text-underline-offset: 12px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    transform: rotate(-1deg);
+  }
+  main > h2::after {
+    content: " ✦ ↴";
+    color: var(--v);
+  }
+  .hero-lead { font-size: 22px; margin: 16px 0 8px; }
+  .hero-sub { margin: 0 0 12px; }
+  .hero-note {
+    display: inline-block;
+    color: var(--v);
+    transform: rotate(-3deg);
+    font-family: 'Gochi Hand', cursive;
+    font-size: 25px;
+    margin-top: 8px;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 12px;
+    font-size: 17px;
+  }
+  .hero-chips span {
+    border: 2px dashed rgba(29, 42, 107, 0.45);
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(255, 254, 250, 0.7);
+  }
+  svg {
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .hero svg { width: 100%; max-height: 560px; }
+  .hero svg:not([width]), .mini { filter: url(#w); }
+  #face, .mini g { stroke: none; }
+  #bot { animation: float 4s ease-in-out infinite; }
+  #tail { transform-origin: 215px 370px; animation: wag 2.4s ease-in-out infinite; }
+  #arm { transform-origin: 262px 260px; animation: wag 1.6s ease-in-out infinite; }
+  .mini { width: 124px; margin-top: -6px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  @keyframes wag { 50% { transform: rotate(-14deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  .bill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 46px;
+  }
+  .grid .bill:nth-child(2) { margin-top: 88px; }
+  .grid .bill:first-child .mini { align-self: flex-start; }
+  .grid .bill:nth-child(2) .mini { align-self: flex-end; transform: rotate(9deg); }
+  .sign {
+    width: 100%;
+    padding: 22px 24px;
+    color: var(--ink);
+    position: relative;
+    isolation: isolate;
+    transform: rotate(-1.4deg);
+  }
+  .grid .bill:nth-child(2) .sign { transform: rotate(1.8deg); }
+  .sign p { margin: 8px 0; }
+  .sign p:last-child { margin-bottom: 0; }
+  .sign::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fffefa;
+    border: 3px solid var(--ink);
+    border-radius: 8px 22px 6px 18px;
+    filter: url(#w);
+    z-index: -1;
+  }
+  .grid .bill:nth-child(2) .sign::before {
+    background: #fff6fa;
+    border-radius: 18px 8px 20px 10px;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 28px;
+    align-items: start;
+    margin-top: 12px;
+  }
+  details {
+    margin-top: 26px;
+    padding: 22px 20px 18px;
+    color: var(--ink);
+    position: relative;
+    isolation: isolate;
+    transform: rotate(-2deg);
+  }
+  details:nth-child(3n+2) { transform: rotate(2deg); margin-top: 46px; }
+  details:nth-child(3n+3) { transform: rotate(-1deg); margin-top: 18px; }
+  details::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fffefa;
+    border: 3px solid var(--ink);
+    border-radius: 8px 22px 6px 18px;
+    filter: url(#w);
+    z-index: -1;
+  }
+  details::after {
+    content: "";
+    position: absolute;
+    left: 34%;
+    top: -14px;
+    width: 90px;
+    height: 26px;
+    background: #f2d675;
+    opacity: 0.78;
+    transform: rotate(-5deg);
+    pointer-events: none;
+  }
+  details:nth-child(3n+2)::after { background: #f8c6d8; transform: rotate(4deg); }
+  details:nth-child(3n+3)::after { background: #d8cfff; transform: rotate(-2deg); }
+  details[open]::before { background: #fff3b8; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary > * { display: block; }
+  summary b { font-size: 25px; margin-bottom: 2px; }
+  summary span { line-height: 1.35; }
+  .scr {
+    background: none;
+    color: var(--ink);
+    border: 2px dashed var(--ink);
+    border-radius: 50% / 18px;
+    font: 400 32px/92px 'Gochi Hand', cursive;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  summary::after {
+    content: "know more →";
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 700;
+    color: var(--v);
+  }
+  details[open] summary::after { content: "ok, close"; }
+  details p { margin: 10px 0 6px; line-height: 1.45; }
+  details ul {
+    margin: 8px 0;
+    padding-left: 20px;
+    line-height: 1.4;
+  }
+  details li { margin-bottom: 4px; }
+  .tag { font-weight: 700; font-size: 17px; }
+  .proj-link {
+    display: inline-block;
+    margin-top: 4px;
+    font-weight: 700;
+    color: var(--v);
+    text-decoration: none;
+    border-bottom: 2px solid var(--v);
+    line-height: 1.2;
+  }
+  .repo-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 10px;
+  }
+  .repo-list a {
+    padding: 1px 10px;
+    background: #fffefa;
+    border: 2px solid var(--ink);
+    border-radius: 10px 14px 12px 8px;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1.6;
+    transform: rotate(-0.8deg);
+  }
+  .repo-list a:nth-child(even) { transform: rotate(1deg); }
+  .repo-list a:hover { background: #fff3b8; color: var(--ink); }
+  .hello-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    margin-top: 8px;
+    font-size: 20px;
+  }
+  .foot-note {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 16px;
+    opacity: 0.78;
+  }
+  @media (max-width: 700px) {
+    main { padding: 18px 16px 56px 20px; }
+    .grid .bill:nth-child(2) { margin-top: 32px; }
+    details, details:nth-child(n) { margin-top: 28px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="w" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence baseFrequency=".025" numOctaves="3" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="7"/>
+    </filter>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="7" height="7" fill="#fdfbf4"/>
+      <path d="M0 0V7" stroke="#1d2a6b" stroke-width="2.5"/>
+    </pattern>
+  </svg>
+
+  <nav aria-label="Primary">
+    <span>Jasmeen ✦ · Patiala, India</span>
+    <div class="nav-links">
+      <a href="/?intro=1">← home</a>
+      <a href="/">code wall</a>
+      <a href="/site/">editor ↗</a>
+      <a href="https://github.com/Jasmeen07" target="_blank" rel="noopener me">github</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Jasmeen <span>Kaur</span></h1>
+      <p class="hero-lead"><b>Computer Engineering @ Thapar Institute · AI/ML, backend &amp; creative code.</b></p>
+      <p class="hero-sub">I explore where machine learning, systems, and creativity meet — experimenting with models, building reliable backends, and turning ideas into friendly, working software.</p>
+      <div class="hero-chips" aria-label="Quick stats">
+        <span>CGPA 9.6 / 10</span>
+        <span>B.E. 2028</span>
+        <span>16 public repos</span>
+        <span>249 commits in 2026</span>
+      </div>
+      <span class="hero-note">↳ this is my bot. poke a project card below!</span>
+    </div>
+
+    <svg viewBox="0 0 400 600" role="img" aria-label="Cat-eared robot with a screen for a face">
+      <g id="bot">
+        <path id="tail" fill="none" style="stroke-width:14;stroke:#1d2a6b" d="M215 370C330 400 320 530 260 545"/>
+        <path fill="#fff" d="M175 370L150 420L75 560Q95 590 135 575L190 425ZM225 370L250 420L325 560Q305 590 265 575L210 425Z"/>
+        <path fill="url(#hatch)" d="M92 535L75 560Q95 590 135 575L140 548ZM308 535L325 560Q305 590 265 575L260 548Z"/>
+        <path fill="#fff" d="M155 240H245L232 320H168ZM165 335H235L222 385H178Z"/>
+        <circle cx="200" cy="278" r="17" fill="url(#hatch)"/>
+        <path fill="#fff" d="M150 250L95 320L55 370L85 390L120 340L165 285Z"/>
+        <g id="arm">
+          <path fill="#fff" d="M250 250L310 245L350 190L378 208L330 285L245 285Z"/>
+          <path fill="none" style="stroke:#1d2a6b;stroke-width:9" d="M362 190L360 160M372 195L388 172M378 208L398 200"/>
+        </g>
+        <path fill="none" style="stroke:#1d2a6b;stroke-width:9" d="M55 375L35 395M68 385L62 415M82 390L92 415"/>
+        <path fill="none" d="M200 50V15"/>
+        <circle cx="200" cy="14" r="8" fill="url(#hatch)"/>
+        <path fill="#fff" d="M85 90L80 20L150 55ZM315 90L320 20L250 55Z"/>
+        <rect x="55" y="50" width="290" height="180" rx="48" fill="#fff"/>
+        <rect x="75" y="72" width="250" height="136" rx="28" fill="#101210"/>
+        <g id="face" fill="#fdfbf4" stroke="none" text-anchor="middle" style="font:700 17px ui-monospace,monospace">
+          <text x="200" y="112">HI, I’M</text>
+          <text x="200" y="146" style="font-size:30px">JASMEEN</text>
+          <text x="200" y="182">^ ω ^</text>
+        </g>
+      </g>
+    </svg>
+  </section>
+
+  <div class="grid">
+    <div class="bill">
+      <div class="sign">
+        <h2>About me</h2>
+        <p>Hi, I’m Jasmeen — a B.E. Computer Engineering student at <b>Thapar Institute of Engineering &amp; Technology</b>, Patiala (graduating May 2028, <b>CGPA 9.6/10</b>).</p>
+        <p>Higher Secondary (Science – PCM) at <b>DAV Public School, Budhlada</b> — <b>93%</b> (2024).</p>
+        <p><b>Coursework:</b> Data Structures, Machine Learning, DBMS, Probability &amp; Statistics.</p>
+      </div>
+      <svg class="mini" viewBox="0 0 120 110" aria-hidden="true">
+        <path fill="none" d="M30 55L12 4M90 55L108 4"/>
+        <path fill="#fff" d="M28 34L26 8L50 24ZM92 34L94 8L70 24Z"/>
+        <rect x="24" y="22" width="72" height="50" rx="20" fill="#fff"/>
+        <rect x="34" y="32" width="52" height="30" rx="12" fill="#1d1640"/>
+        <path style="stroke:#fdfbf4" fill="none" d="M45 42l8 5-8 5M75 42l-8 5 8 5"/>
+        <path fill="url(#hatch)" d="M42 74H78L72 94H48Z"/>
+        <path fill="#fff" d="M48 94L36 108H54ZM72 94L84 108H66Z"/>
+      </svg>
+    </div>
+
+    <div class="bill">
+      <div class="sign">
+        <h2>Right now</h2>
+        <p><b>Focus:</b> AI/ML, computer vision &amp; backend systems</p>
+        <p><b>Exploring:</b> LLMs, multimodal pipelines &amp; AI agents</p>
+        <p><b>Building:</b> Gesture Shortcuts &amp; smarter healthcare/agri tools</p>
+        <p><b>Open to:</b> AI/ML or software engineering internships &amp; collabs</p>
+      </div>
+      <svg class="mini" viewBox="0 0 120 110" aria-hidden="true">
+        <path fill="none" d="M30 55L12 4M90 55L108 4"/>
+        <path fill="#fff" d="M28 34L26 8L50 24ZM92 34L94 8L70 24Z"/>
+        <rect x="24" y="22" width="72" height="50" rx="20" fill="#fff"/>
+        <rect x="34" y="32" width="52" height="30" rx="12" fill="#1d1640"/>
+        <g fill="#fdfbf4" stroke="none">
+          <circle cx="48" cy="45" r="7"/>
+          <circle cx="73" cy="47" r="4"/>
+          <ellipse cx="61" cy="56" rx="4" ry="5"/>
+        </g>
+        <path fill="url(#hatch)" d="M42 74H78L72 94H48Z"/>
+        <path fill="#fff" d="M48 94L36 108H54ZM72 94L84 108H66Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <h2 style="margin-top:54px">Selected work</h2>
+  <div class="work-grid">
+    <details name="work" data-say="MEDMATCH|AI 2025|[ •‿• ]">
+      <summary>
+        <i class="scr">◉‿◉</i>
+        <b>MedMatch AI</b>
+        <span>Turns handwritten medical prescriptions into structured records.</span>
+      </summary>
+      <ul>
+        <li>Integrated Google Gemini multimodal API with FastAPI using contextual prompts and secondary document verification.</li>
+        <li>Built a few-shot doctor-specific handwriting calibration workflow with confidence scoring and manual-review flags.</li>
+        <li>Benchmarked TrOCR vs. multimodal LLMs and added interaction screening, summaries, and clinical reports.</li>
+      </ul>
+      <p class="tag">Python · FastAPI · Gemini API · TrOCR · SQL</p>
+      <a class="proj-link" href="https://github.com/Jasmeen07/UCS503P_202627_MedmatchAI" target="_blank" rel="noopener">view repo ↗</a>
+    </details>
+
+    <details name="work" data-say="JOB QUEUE|2026|(o_o)">
+      <summary>
+        <i class="scr">^ᴗ^</i>
+        <b>Background Job System</b>
+        <span>Async FastAPI task processing with Redis queues &amp; workers.</span>
+      </summary>
+      <ul>
+        <li>REST APIs accept slow jobs immediately while Redis queues them for modular background workers.</li>
+        <li>MySQL stores status; workers handle retries, exponential backoff, and stuck-job recovery.</li>
+        <li>Rate limiting, request validation, status polling, structured errors, and Swagger UI testing.</li>
+      </ul>
+      <p class="tag">Python · FastAPI · Redis · MySQL · Pydantic</p>
+      <a class="proj-link" href="https://github.com/Jasmeen07/background-job-system" target="_blank" rel="noopener">view repo ↗</a>
+    </details>
+
+    <details name="work" data-say="GRANTGATE|2025|(>‿<)">
+      <summary>
+        <i class="scr">•ω•</i>
+        <b>GrantGate</b>
+        <span>Zero-trust access governance for sensitive AI models &amp; datasets.</span>
+      </summary>
+      <ul>
+        <li>Role-based approval workflows for controlled access to AI resources.</li>
+        <li>Risk-based access decisions, permission right-sizing, and time-bound grants.</li>
+        <li>Runtime policy enforcement and emergency revocation for accountability.</li>
+      </ul>
+      <p class="tag">TypeScript · React · FastAPI · Zero-Trust</p>
+      <a class="proj-link" href="https://github.com/Jasmeen07/GrantGate" target="_blank" rel="noopener">view repo ↗</a>
+    </details>
+
+    <details name="work" data-say="ENGINE|RUL ML|✦_✦">
+      <summary>
+        <i class="scr">✧_✧</i>
+        <b>Aerospace Engine RUL</b>
+        <span>Predicting remaining useful life of turbofan engines.</span>
+      </summary>
+      <ul>
+        <li>Trained a BiLSTM model on the NASA CMAPSS turbofan sensor dataset.</li>
+        <li>Handled outliers, normalized multivariate sensor streams, and built sliding-window sequences.</li>
+        <li>Evaluated predicted cycles-to-failure with RMSE and MAE.</li>
+      </ul>
+      <p class="tag">Python · BiLSTM · PyTorch · NumPy · Pandas</p>
+      <a class="proj-link" href="https://github.com/Jasmeen07/Rolls-Royce-Aerospace-RUL" target="_blank" rel="noopener">view repo ↗</a>
+    </details>
+
+    <details name="work" data-say="GESTURE|SHORTCUTS|¯\_(ツ)_/¯">
+      <summary>
+        <i class="scr">✌︎‿✌︎</i>
+        <b>Gesture Shortcuts</b>
+        <span>Control your computer with live hand gestures &amp; vision.</span>
+      </summary>
+      <p>Python desktop app that detects hand gestures in real time and triggers customizable keyboard/system shortcuts through a lightweight UI.</p>
+      <p class="tag">Python · Computer Vision · OpenCV</p>
+      <a class="proj-link" href="https://github.com/Jasmeen07/gesture-shortcuts" target="_blank" rel="noopener">view repo ↗</a>
+    </details>
+
+    <details name="work" data-say="AGRI|AGENTS|[ ¬‿¬ ]">
+      <summary>
+        <i class="scr">˘◡˘</i>
+        <b>AgriNegotiate</b>
+        <span>Fair, delay-tolerant multi-agent price negotiation benchmark.</span>
+      </summary>
+      <p>Benchmark and learning code exploring fair negotiation policies between farmer and buyer agents under real-world delays and uncertainty.</p>
+      <p class="tag">Python · AI Agents · Multi-Agent RL</p>
+      <a class="proj-link" href="https://github.com/Jasmeen07/agrinegotiate" target="_blank" rel="noopener">view repo ↗</a>
+    </details>
+  </div>
+
+  <div class="bill">
+    <div class="sign">
+      <h2>More on my GitHub</h2>
+      <p>A few more experiments, hackathon builds, and coursework repos from <b>@Jasmeen07</b>:</p>
+      <div class="repo-list">
+        <a href="https://github.com/Jasmeen07/cafe-finder" target="_blank" rel="noopener">cafe-finder (JS)</a>
+        <a href="https://github.com/Jasmeen07/EcoEvolve" target="_blank" rel="noopener">EcoEvolve (Java)</a>
+        <a href="https://github.com/Jasmeen07/FarmPlan" target="_blank" rel="noopener">FarmPlan (JS)</a>
+        <a href="https://github.com/Jasmeen07/wildlife-species-classifier" target="_blank" rel="noopener">wildlife-species-classifier</a>
+        <a href="https://github.com/Jasmeen07/Bios-Supply-chain-route-management" target="_blank" rel="noopener">Bios-Supply-chain (TS)</a>
+        <a href="https://github.com/Jasmeen07/Smart-Building-Predictive-maintenance" target="_blank" rel="noopener">Smart-Building-Maintenance</a>
+        <a href="https://github.com/Jasmeen07/Tata-Innovent-Project" target="_blank" rel="noopener">Tata-Innovent-Project</a>
+        <a href="https://github.com/Jasmeen07/Healthcare_Prescription" target="_blank" rel="noopener">Healthcare_Prescription</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="bill">
+      <div class="sign">
+        <h2>My toolkit</h2>
+        <p><b>Languages:</b> Python, C++, SQL, Java, JavaScript, TypeScript</p>
+        <p><b>AI &amp; ML:</b> LLM APIs, Gemini API, TrOCR, Vision-Language Models, PyTorch, Scikit-learn, OpenCV</p>
+        <p><b>Backend &amp; Infra:</b> FastAPI, REST APIs, Redis, Pydantic, MySQL, PostgreSQL, Supabase, Docker, Linux</p>
+        <p><b>Data &amp; Web:</b> Pandas, NumPy, React, Next.js, Node.js</p>
+        <p><b>Tools:</b> Git, GitHub, Jupyter Notebook, VS Code, Figma</p>
+      </div>
+      <svg class="mini" viewBox="0 0 120 110" aria-hidden="true">
+        <path fill="none" d="M30 55L12 4M90 55L108 4"/>
+        <path fill="#fff" d="M28 34L26 8L50 24ZM92 34L94 8L70 24Z"/>
+        <rect x="24" y="22" width="72" height="50" rx="20" fill="#fff"/>
+        <rect x="34" y="32" width="52" height="30" rx="12" fill="#1d1640"/>
+        <path style="stroke:#fdfbf4" fill="none" d="M43 45h12M66 45h12M52 55q8 8 16 0"/>
+        <path fill="url(#hatch)" d="M42 74H78L72 94H48Z"/>
+        <path fill="#fff" d="M48 94L36 108H54ZM72 94L84 108H66Z"/>
+      </svg>
+    </div>
+
+    <div class="bill">
+      <div class="sign">
+        <h2>Wins and journey</h2>
+        <p><b>Samsung PRISM:</b> Worked on <i>Multimodal AI Engine for Synthesizing Expressive Videos</i>.</p>
+        <p><b>BIOS Hackathon 2026 (TIET × IEEE, Oct 30–Nov 1):</b> Certificate of Achievement (Forge Track, Team <i>Fourbidden Routes</i>) &amp; <b>industry selection by NamoID</b> · <a href="/assets/certificates/bios-hackathon-2026-namoid.pdf" target="_blank" rel="noopener">certificate ↗</a></p>
+        <p><b>Adobe University Hackathon (Aug 2026):</b> Certificate of Participation · <a href="/assets/certificates/adobe-university-hackathon-2026.pdf" target="_blank" rel="noopener">certificate ↗</a></p>
+        <p><b>Tata Imagination Challenge 2026 (Tata Quiz):</b> Certificate of Participation · <a href="/assets/certificates/tata-imagination-challenge-2026.pdf" target="_blank" rel="noopener">certificate ↗</a></p>
+        <p><b>Tata Innovent:</b> Hackathon participant · <a href="https://github.com/Jasmeen07/Tata-Innovent-Project" target="_blank" rel="noopener">repo ↗</a></p>
+        <p><b>2025:</b> Core Team Member, Creativity Team — <b>Saturnalia 2025</b> (100+ member cross-functional team building festival installations)</p>
+        <p><b>2024–25:</b> <b>Merit Scholarship Recipient</b> at Thapar Institute for academic performance (CGPA 9.6/10)</p>
+        <p><b>2024:</b> 93% in Higher Secondary (PCM), DAV Public School Budhlada · Started B.E. at Thapar Institute</p>
+      </div>
+      <svg class="mini" viewBox="0 0 120 110" aria-hidden="true">
+        <path fill="none" d="M30 55L12 4M90 55L108 4"/>
+        <path fill="#fff" d="M28 34L26 8L50 24ZM92 34L94 8L70 24Z"/>
+        <rect x="24" y="22" width="72" height="50" rx="20" fill="#fff"/>
+        <rect x="34" y="32" width="52" height="30" rx="12" fill="#1d1640"/>
+        <g fill="#ff8fc7" stroke="none">
+          <path d="M48 54l-9-9q0-8 9-3q9-5 9 3zM73 54l-9-9q0-8 9-3q9-5 9 3z"/>
+        </g>
+        <path fill="url(#hatch)" d="M42 74H78L72 94H48Z"/>
+        <path fill="#fff" d="M48 94L36 108H54ZM72 94L84 108H66Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="bill">
+    <div class="sign" style="text-align:center">
+      <h2>Say hello</h2>
+      <p>Let’s build something meaningful together!</p>
+      <div class="hello-links">
+        <a href="mailto:jasmeenbhathal07@gmail.com">jasmeenbhathal07@gmail.com</a>
+        <a href="mailto:jkaur11_be24@thapar.edu">jkaur11_be24@thapar.edu</a>
+        <a href="https://github.com/Jasmeen07" target="_blank" rel="noopener me">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/jasmeenkaur07/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <svg class="mini" viewBox="0 0 120 110" aria-hidden="true">
+      <path fill="none" d="M30 55L12 4M90 55L108 4"/>
+      <path fill="#fff" d="M28 34L26 8L50 24ZM92 34L94 8L70 24Z"/>
+      <rect x="24" y="22" width="72" height="50" rx="20" fill="#fff"/>
+      <rect x="34" y="32" width="52" height="30" rx="12" fill="#1d1640"/>
+      <path style="stroke:#fdfbf4" fill="none" d="M42 40l14 6M78 40l-14 6M50 56h20"/>
+      <path fill="url(#hatch)" d="M42 74H78L72 94H48Z"/>
+      <path fill="#fff" d="M48 94L36 108H54ZM72 94L84 108H66Z"/>
+    </svg>
+  </div>
+
+  <p class="foot-note">
+    <a href="/?intro=1">↻ replay dot-girl intro</a> · <a href="/">back to code wall</a> · <a href="/site/">open terminal editor ↗</a>
+  </p>
+</main>
+<script>
+  const texts = document.querySelectorAll("#face text");
+  const start = [...texts].map((el) => el.textContent);
+  const cards = document.querySelectorAll("details");
+  cards.forEach((card) =>
+    card.addEventListener("toggle", () => {
+      const open = [...cards].find((c) => c.open);
+      const next = open ? open.dataset.say.split("|") : start;
+      texts.forEach((el, i) => {
+        el.textContent = next[i] ?? "";
+      });
+    })
+  );
+  const face = document.getElementById("face");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addEventListener(
+      "pointermove",
+      (e) => {
+        const dx = (e.clientX / Math.max(1, innerWidth) - 0.5) * 16;
+        const dy = (e.clientY / Math.max(1, innerHeight) - 0.5) * 10;
+        face.setAttribute("transform", `translate(${dx} ${dy})`);
+      },
+      { passive: true }
+    );
+  }
+</script>
+</body>
+</html>
