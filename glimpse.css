@@ -240,14 +240,6 @@ body {
   }
 }
 
-.switch a.nav-enter {
-  color: var(--accent, var(--ink));
-}
-
-.switch a.nav-enter:hover {
-  color: var(--ink);
-}
-
 .theme-key {
   position: absolute;
   z-index: 6;
