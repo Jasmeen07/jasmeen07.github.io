@@ -199,19 +199,53 @@ body {
   right: auto;
   bottom: auto;
   z-index: 6;
-  display: block;
+  display: inline-flex;
+  align-items: center;
   min-height: 0;
-  padding: 0 var(--cell-w);
-  background: var(--ink);
+  padding: 7px 14px;
+  border: 1px solid var(--accent, var(--ink));
+  border-radius: 0;
+  background: var(--accent, var(--ink));
   color: var(--bg);
-  font: 400 12px/13px "Plex Mono", ui-monospace, monospace;
-  letter-spacing: 0;
+  font: 400 13px/14px "Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.02em;
   text-transform: none;
   white-space: nowrap;
+  animation: enter-pulse 2.6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
 }
 
 .enter:hover {
-  filter: brightness(1.18);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent, var(--ink)) 30%, transparent);
+  animation: none;
+}
+
+@keyframes enter-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent, var(--ink)) 48%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+}
+
+.switch a.nav-enter {
+  color: var(--accent, var(--ink));
+}
+
+.switch a.nav-enter:hover {
+  color: var(--ink);
 }
 
 .theme-key {

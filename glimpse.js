@@ -706,9 +706,10 @@ function renderWall() {
   if (brandLink) brandLink.style.left = `${cellX(span[0] + 5)}px`;
   if (switchNav) switchNav.style.right = `${Math.round(width - cellX(span[1] - 5))}px`;
   if (enterLink) {
-    const size = Math.round(enterLink.getBoundingClientRect().width / CELL_W);
+    const rect = enterLink.getBoundingClientRect();
+    const size = Math.round(rect.width / CELL_W);
     enterLink.style.left = `${(span[1] - 5 - size) * CELL_W}px`;
-    enterLink.style.top = `${(rows - 3) * CELL_H}px`;
+    enterLink.style.top = `${Math.round((rows - 3) * CELL_H + (CELL_H - rect.height) / 2)}px`;
   }
   let groupStart = enterLink ? span[1] - 5 - Math.round(enterLink.getBoundingClientRect().width / CELL_W) : span[1];
   if (themeKey) {
